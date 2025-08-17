@@ -1,0 +1,73 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+:root {
+  --space-color1: #160626;
+  --earth-color1: #2686d6;
+  --earth-color2: #267686;
+  --mass-color1: #868682;
+  --mass-color2: #565666;
+}
+
+body {
+  height: 100vh;
+  background-color: var(--space-color1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.space {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  background-color: var(--space-color1);
+}
+
+.earth {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(var(--earth-color1), var(--earth-color2));
+  background-color: transparent;
+}
+
+.orbit {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  transform: translate(-50%, -50%);
+  animation-name: orbit;
+  animation-timing-function: linear;
+  animation-duration: 1666ms;
+  animation-iteration-count: infinite;
+}
+
+.mass {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(var(--mass-color1), var(--mass-color2));
+  border-radius: 50%;
+  background-color: transparent;
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translate(-50%, -50%);
+  }
+
+  100% {
+    transform: rotate(360deg) translate(-50%, -50%);
+  }
+}
